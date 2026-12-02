@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>字幕（SRT）・台本テキスト一括整形ツール｜ブラウザ完結・アップロード不要</title>
+  <meta name="description" content="SRT字幕ファイルや台本テキストを、ブラウザだけで一括整形。番号の振り直し、タイムコード修正・ずらし、タグ除去、改行調整、フィラー除去、全角半角変換などに対応。ファイルはサーバーに送信されません。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>字幕（SRT）・台本テキスト一括整形ツール</h1>
+      <p class="lead">SRT字幕・台本テキストをまとめて整形できます。<strong>処理はすべてブラウザ内で行われ、ファイルが外部に送信されることはありません。</strong></p>
+    </div>
+  </header>
+
+  <!-- 広告枠（上部）: 広告コードをここに貼り付けてください -->
+  <div class="container">
+    <div class="ad-slot" id="ad-top" aria-label="広告">広告枠（728×90 / レスポンシブ）</div>
+  </div>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">1. 入力</h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <p>ここに .srt / .txt ファイルをドラッグ＆ドロップ（複数可）</p>
+        <p>または <label class="file-label">ファイルを選択<input type="file" id="file-input" accept=".srt,.txt,.vtt,text/plain" multiple hidden></label></p>
+      </div>
+      <ul id="file-list" class="file-list" aria-live="polite"></ul>
+      <label for="input-text" class="block-label">またはテキストを直接貼り付け</label>
+      <textarea id="input-text" rows="10" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;こんにちは。&#10;&#10;2&#10;00:00:04,000 --> 00:00:06,000&#10;えーと、今日は字幕の整形について説明します。"></textarea>
+      <p class="hint">判定結果: <span id="detected-type">-</span></p>
+    </section>
+
+    <section class="panel" aria-labelledby="options-title">
+      <h2 id="options-title">2. 整形オプション</h2>
+      <div class="options-grid">
+        <fieldset>
+          <legend>共通</legend>
+          <label><input type="checkbox" id="opt-trim" checked> 行頭・行末の空白を削除</label>
+          <label><input type="checkbox" id="opt-collapse-blank" checked> 連続する空行をまとめる</label>
+          <label><input type="checkbox" id="opt-zen2han" checked> 全角英数字・記号を半角に</label>
+          <label><input type="checkbox" id="opt-hankana" checked> 半角カナを全角に</label>
+          <label><input type="checkbox" id="opt-strip-tags"> タグを除去（&lt;i&gt;, {\an8} など）</label>
+          <label><input type="checkbox" id="opt-filler"> フィラーを除去（えー、あのー、えっと 等）</label>
+          <label>1行の最大文字数 <input type="number" id="opt-maxlen" min="0" max="200" value="0" class="num"> <small>（0 = 改行しない）</small></label>
+        </fieldset>
+        <fieldset>
+          <legend>SRT専用</legend>
+          <label><input type="checkbox" id="opt-renumber" checked> 字幕番号を1から振り直す</label>
+          <label><input type="checkbox" id="opt-fix-time" checked> タイムコードの書式を修正（. → , 、桁合わせ）</label>
+          <label><input type="checkbox" id="opt-remove-empty-cue" checked> 本文が空の字幕を削除</label>
+          <label><input type="checkbox" id="opt-sort"> 開始時間順に並べ替え</label>
+          <label>時間をずらす <input type="number" id="opt-offset" step="100" value="0" class="num"> ミリ秒 <small>（マイナス可）</small></label>
+          <label><input type="checkbox" id="opt-to-text"> 本文だけ抜き出して台本テキストにする</label>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>置換ルール（1行に1ルール：<code>検索語 =&gt; 置換語</code>）</legend>
+          <textarea id="opt-replace" rows="3" placeholder="ユーチューブ => YouTube&#10;ﾃｽﾄ => テスト"></textarea>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="button" id="btn-run" class="primary">整形する</button>
+        <button type="button" id="btn-clear">クリア</button>
+        <button type="button" id="btn-reset">オプションを初期値に戻す</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="output-title">
+      <h2 id="output-title">3. 結果</h2>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <textarea id="output-text" rows="12" readonly></textarea>
+      <div class="actions">
+        <button type="button" id="btn-copy">コピー</button>
+        <button type="button" id="btn-download">ダウンロード</button>
+      </div>
+      <ul id="output-files" class="file-list"></ul>
+    </section>
+
+    <!-- 投げ銭リンク: href を実際のURL（Ko-fi / BOOTH / OFUSE など）に差し替えてください -->
+    <section class="panel tip" aria-labelledby="tip-title">
+      <h2 id="tip-title">このツールを応援する</h2>
+      <p>役に立ったら、投げ銭で応援していただけるとうれしいです。今後の改善に使わせていただきます。</p>
+      <a class="tip-button" href="#" id="tip-link" rel="noopener" target="_blank">☕ 投げ銭で応援する（準備中）</a>
+    </section>
+
+    <!-- 広告枠（中部） -->
+    <div class="ad-slot" id="ad-middle" aria-label="広告">広告枠（レクタングル 300×250）</div>
+
+    <section class="panel info" id="privacy-protection">
+      <h2>プライバシー保護について</h2>
+      <ul>
+        <li>入力したテキストや読み込んだファイルは、<strong>お使いのブラウザ内だけで処理</strong>されます。</li>
+        <li>サーバーへのアップロード・保存・送信は一切行いません。</li>
+        <li>ページを閉じると入力内容は消えます（オプション設定のみブラウザに保存されます）。</li>
+        <li>通信を切った状態（オフライン）でも、ページを開いた後は動作します。</li>
+      </ul>
+    </section>
+
+    <section class="panel info" id="usage">
+      <h2>使い方</h2>
+      <ol>
+        <li>SRT / テキストファイルをドラッグ＆ドロップするか、テキストを貼り付けます。複数ファイルをまとめて処理できます。</li>
+        <li>必要な整形オプションにチェックを入れます。SRTかどうかは自動で判定されます。</li>
+        <li>「整形する」を押すと結果が表示されます。</li>
+        <li>「コピー」または「ダウンロード」で保存します。複数ファイルの場合はファイルごとにダウンロードできます。</li>
+      </ol>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details>
+        <summary>ファイルはどこかにアップロードされますか？</summary>
+        <p>いいえ。すべての処理はブラウザ内のJavaScriptで行われ、外部には送信されません。</p>
+      </details>
+      <details>
+        <summary>文字化けします。</summary>
+        <p>UTF-8 以外（Shift_JIS など）のファイルは自動判定して読み込みますが、うまくいかない場合はテキストエディタで UTF-8 に変換してからお試しください。出力は UTF-8 です。</p>
+      </details>
+      <details>
+        <summary>VTT（WebVTT）ファイルは使えますか？</summary>
+        <p>タイムコード部分は読み取れますが、出力は SRT 形式になります。ヘッダーやスタイル指定は除去されます。</p>
+      </details>
+      <details>
+        <summary>「1行の最大文字数」で改行すると、字幕の行数が増えすぎます。</summary>
+        <p>句読点やスペースの位置を優先して改行しますが、文字数を大きめに設定するか、0（改行しない）にしてください。</p>
+      </details>
+      <details>
+        <summary>無料で使えますか？</summary>
+        <p>はい、無料です。広告と任意の投げ銭で運営しています。</p>
+      </details>
+    </section>
+
+    <section class="panel info" id="terms">
+      <h2>利用規約</h2>
+      <ol>
+        <li>本ツールは無料で利用できます。商用・非商用を問わず、整形結果は自由にお使いください。</li>
+        <li>本ツールの利用により生じた損害について、運営者は一切の責任を負いません。重要なデータは必ずバックアップを取ってからご利用ください。</li>
+        <li>本ツールの内容は予告なく変更・終了する場合があります。</li>
+        <li>本ツールへの過度な負荷をかける行為、その他運営者が不適切と判断する行為を禁止します。</li>
+      </ol>
+    </section>
+
+    <section class="panel info" id="privacy-policy">
+      <h2>プライバシーポリシー</h2>
+      <h3>入力データの取り扱い</h3>
+      <p>本ツールに入力・読み込みされたテキストやファイルは、ブラウザ内でのみ処理され、運営者が収集・保存することはありません。</p>
+      <h3>ローカルストレージ</h3>
+      <p>整形オプションの設定を次回も使えるよう、お使いのブラウザのローカルストレージに保存します。テキスト本文は保存しません。</p>
+      <h3>広告について</h3>
+      <p>本サイトでは第三者配信の広告サービスを利用する場合があります。広告配信事業者は、ユーザーの興味に応じた広告を表示するために Cookie を使用することがあります。Cookie はブラウザの設定で無効にできます。</p>
+      <h3>アクセス解析について</h3>
+      <p>サイト改善のためにアクセス解析ツールを利用する場合があります。収集されるデータは匿名であり、個人を特定するものではありません。</p>
+      <h3>お問い合わせ</h3>
+      <p>お問い合わせ先：<span class="placeholder">（連絡先を記載してください）</span></p>
+      <p class="hint">制定日：2026年12月3日</p>
+    </section>
+
+    <!-- 広告枠（下部） -->
+    <div class="ad-slot" id="ad-bottom" aria-label="広告">広告枠（728×90 / レスポンシブ）</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav>
+        <a href="#privacy-protection">プライバシー保護</a>
+        <a href="#usage">使い方</a>
+        <a href="#faq">FAQ</a>
+        <a href="#terms">利用規約</a>
+        <a href="#privacy-policy">プライバシーポリシー</a>
+      </nav>
+      <p>&copy; 2026 字幕（SRT）・台本テキスト一括整形ツール</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
