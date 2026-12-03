@@ -420,10 +420,6 @@
       if (results[current]) download(results[current]);
     });
 
-    $('tip-link').addEventListener('click', (e) => {
-      if ($('tip-link').getAttribute('href') === '#') e.preventDefault();
-    });
-
     updateDetected();
   }
 

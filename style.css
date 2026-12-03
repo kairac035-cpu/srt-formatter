@@ -163,17 +163,26 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 }
 #ad-middle { min-height: 250px; }
 
-.tip { text-align: center; }
-.tip-button {
+.page-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .92rem; }
+.page-nav a, .info a { color: var(--accent); }
+.article p { margin: 0 0 10px; }
+.article ol, .article ul { margin-bottom: 10px; }
+.article li { margin-bottom: 4px; }
+.back-link { display: inline-block; margin-top: 8px; color: var(--accent); }
+.dl { display: grid; grid-template-columns: 9em 1fr; gap: 6px 12px; margin: 0; }
+.dl dt { font-weight: 600; }
+.dl dd { margin: 0; }
+@media (max-width: 520px) { .dl { grid-template-columns: 1fr; } .dl dd { margin-bottom: 8px; } }
+.form-button {
   display: inline-block;
   padding: 10px 22px;
-  border-radius: 999px;
-  background: #f59e0b;
-  color: #1f2328;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff !important;
   font-weight: 700;
   text-decoration: none;
 }
-.tip-button:hover { filter: brightness(1.08); }
+.form-button:hover { background: var(--accent-hover); }
 
 .info ul, .info ol { padding-left: 1.4em; margin: 0; }
 details {
