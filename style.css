@@ -162,6 +162,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   margin: 16px 0;
 }
 #ad-middle { min-height: 250px; }
+.ad-slot[hidden] { display: none; }
+.form-embed iframe { display: block; width: 100%; border: 0; }
 
 .page-nav { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: .92rem; }
 .page-nav a, .info a { color: var(--accent); }
