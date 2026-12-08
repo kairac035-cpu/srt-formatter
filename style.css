@@ -209,3 +209,19 @@ code {
   padding: 1px 5px;
   border-radius: 4px;
 }
+
+/* 字幕チェッカー */
+select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; max-width: 100%; }
+.table-wrap { overflow-x: auto; margin-top: 12px; }
+.chk-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.chk-table th, .chk-table td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; vertical-align: top; }
+.chk-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.chk-table td.time, .chk-table td.stat { white-space: pre; font-family: ui-monospace, Consolas, monospace; font-size: .82rem; }
+.chk-table td.text { white-space: pre-wrap; min-width: 12em; }
+.chk-table td.num { color: var(--muted); }
+.chk-table ul { margin: 0; padding-left: 1.1em; }
+.chk-table tr.row-err { background: color-mix(in srgb, #e5484d 9%, transparent); }
+.chk-table tr.row-warn { background: color-mix(in srgb, #f5a524 11%, transparent); }
+.lv-err { color: #c62828; }
+.lv-warn { color: #9a6700; }
+@media (prefers-color-scheme: dark) { .lv-err { color: #ff8a80; } .lv-warn { color: #f5c26b; } }

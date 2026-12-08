@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語字幕チェッカー｜1秒4文字・1行13文字ルールを自動判定</title>
+  <meta name="description" content="SRT・VTT字幕が日本語字幕のルール（1秒あたりの文字数、1行の文字数、行数、表示時間、重なり）に合っているかをブラウザだけで一括チェック。半角0.5文字カウントにも対応。ファイルはサーバーに送信されません。">
+  <link rel="canonical" href="https://kairac.bid/checker">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>日本語字幕チェッカー</h1>
+      <p class="lead">SRT・VTT字幕が「1秒4文字」「1行13文字」などの日本語字幕ルールに合っているかを自動で判定します。<strong>処理はすべてブラウザ内で行われ、字幕が外部に送信されることはありません。</strong></p>
+      <nav class="page-nav" aria-label="ページ内リンク">
+        <a href="#rules">日本語字幕のルール</a>
+        <a href="#counting">文字の数え方</a>
+        <a href="#usage">使い方</a>
+        <a href="#faq">FAQ</a>
+        <a href="index.html">字幕整形ツールへ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="chk-input-title">
+      <h2 id="chk-input-title">1. 字幕を入力</h2>
+      <div class="dropzone" id="chk-drop">
+        <p>SRT / VTT ファイルをここにドラッグ＆ドロップ</p>
+        <p>または <label class="file-label">ファイルを選択<input type="file" id="chk-file" accept=".srt,.vtt,.txt,text/plain" hidden></label></p>
+      </div>
+      <label class="block-label" for="chk-input">または字幕テキストを貼り付け</label>
+      <textarea id="chk-input" rows="10" placeholder="1&#10;00:00:01,000 --&gt; 00:00:03,000&#10;字幕のテキスト"></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="chk-rule-title">
+      <h2 id="chk-rule-title">2. チェック基準</h2>
+      <div class="options-grid">
+        <fieldset class="wide">
+          <legend>プリセット</legend>
+          <select id="chk-preset">
+            <option value="translation">翻訳字幕（毎秒4文字・1行13文字・2行まで）</option>
+            <option value="japanese">日本語音声の字幕（毎秒7文字・1行16文字・2行まで）</option>
+            <option value="custom">カスタム（自由に設定）</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>文字数</legend>
+          <label>1秒あたりの最大文字数 <input class="num" type="number" id="chk-cps" min="1" step="0.5"></label>
+          <label>1行の最大文字数 <input class="num" type="number" id="chk-linelen" min="1" step="1"></label>
+          <label>最大行数 <input class="num" type="number" id="chk-maxlines" min="1" step="1"></label>
+        </fieldset>
+        <fieldset>
+          <legend>表示時間と数え方</legend>
+          <label>最短表示時間（秒） <input class="num" type="number" id="chk-mindur" min="0" step="0.1"></label>
+          <label>最長表示時間（秒） <input class="num" type="number" id="chk-maxdur" min="1" step="0.5"></label>
+          <label><input type="checkbox" id="chk-half" checked> 半角文字（英数字・記号）を0.5文字で数える</label>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="chk-run">チェックする</button>
+        <button type="button" id="chk-sample">サンプルで試す</button>
+        <button type="button" id="chk-clear">クリア</button>
+      </div>
+    </section>
+
+    <section class="panel" id="chk-result" aria-labelledby="chk-result-title" hidden>
+      <h2 id="chk-result-title">3. チェック結果</h2>
+      <p class="summary" id="chk-summary"></p>
+      <div class="actions">
+        <label><input type="checkbox" id="chk-only-issues" checked> 問題のある字幕だけ表示</label>
+        <button type="button" id="chk-copy">結果をテキストでコピー</button>
+      </div>
+      <div class="table-wrap">
+        <table class="chk-table">
+          <thead><tr><th>No.</th><th>時間</th><th>本文</th><th>文字数・速度</th><th>指摘</th></tr></thead>
+          <tbody id="chk-tbody"></tbody>
+        </table>
+      </div>
+      <p class="hint">字幕の修正には<a href="index.html">字幕（SRT）整形ツール</a>の「1行の最大文字数」「タイムコードの修正」も使えます。</p>
+    </section>
+
+    <!-- 広告枠（中部）: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠（レクタングル 300×250）</div>
+
+    <section class="panel info article" id="rules">
+      <h2>日本語字幕の主なルール</h2>
+      <p>日本語の字幕には、英語の字幕とは別の目安があります。日本語は1文字あたりの情報量が多く、画面に表示できる文字数も限られるため、文字数と表示時間を厳しめに管理するのが一般的です。</p>
+      <h3>1秒4文字（翻訳字幕）</h3>
+      <p>外国語の映画やドラマに付ける翻訳字幕では、「1秒あたり4文字まで」という目安が古くから使われています。たとえば2.5秒表示される字幕なら、10文字程度に収めるという考え方です。視聴者は字幕を読みながら映像も見ているため、これを超えると読み切れない人が増えます。</p>
+      <h3>日本語音声の字幕は1秒7文字程度</h3>
+      <p>日本語の会話をそのまま文字にする字幕（聴覚障害のある方向けの字幕や、YouTubeのテロップに近い字幕）は、音声と内容が一致しているぶん読みやすいため、1秒あたり7文字程度まで許容されることが多くなっています。</p>
+      <h3>1行の文字数と行数</h3>
+      <p>横書きの翻訳字幕は1行13文字程度、日本語音声の字幕は1行16文字程度、どちらも2行までが目安です。これより長いとスマートフォンでの表示で折り返されたり、映像を大きく隠してしまったりします。</p>
+      <h3>表示時間</h3>
+      <p>短すぎる字幕は読む前に消えてしまい、長すぎる字幕は画面に残り続けて邪魔になります。本ツールでは初期値として最短0.5秒・最長7秒をチェックしています。</p>
+      <p class="hint">※これらは配信事業者のスタイルガイドなどで広く使われている目安です。納品先に独自の基準がある場合は「カスタム」で数値を合わせてください。</p>
+    </section>
+
+    <section class="panel info article" id="counting">
+      <h2>文字の数え方</h2>
+      <ul>
+        <li><strong>全角文字</strong>（ひらがな・カタカナ・漢字・全角記号）は1文字として数えます。</li>
+        <li><strong>半角文字</strong>（英数字・半角記号・半角スペース）は、初期設定では0.5文字として数えます。日本語字幕では2桁以上の数字を半角にし、0.5文字として扱うのが一般的なためです。すべて1文字で数えたい場合はチェックを外してください。</li>
+        <li><code>&lt;i&gt;</code> などのタグや <code>{\an8}</code> などの位置指定は数えません。</li>
+        <li>1秒あたりの文字数は「字幕全体の文字数 ÷ 表示時間（秒）」で計算します。</li>
+      </ul>
+    </section>
+
+    <section class="panel info" id="usage">
+      <h2>使い方</h2>
+      <ol>
+        <li>SRT または VTT ファイルをドラッグ＆ドロップするか、テキストを貼り付けます。</li>
+        <li>「翻訳字幕」か「日本語音声の字幕」のプリセットを選びます。数値は自由に変更できます。</li>
+        <li>「チェックする」を押すと、字幕ごとに問題点が表示されます。赤は要修正、黄色は要確認です。</li>
+        <li>読む速度が速すぎる字幕には、「あと何文字減らせばよいか」「何秒延ばせばよいか」も表示されます。</li>
+        <li>「結果をテキストでコピー」で、修正リストを貼り付けて共有できます。</li>
+      </ol>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details>
+        <summary>字幕ファイルはどこかにアップロードされますか？</summary>
+        <p>いいえ。チェックはすべてお使いのブラウザ内で行われ、字幕の内容が外部に送信・保存されることはありません。未公開の作品の字幕も安心してお使いいただけます。</p>
+      </details>
+      <details>
+        <summary>YouTubeの自動字幕にも使えますか？</summary>
+        <p>はい。YouTube Studio から SRT 形式でダウンロードした字幕をそのままチェックできます。自動字幕は1つの字幕が長くなりがちなので、「日本語音声の字幕」プリセットで確認するのがおすすめです。</p>
+      </details>
+      <details>
+        <summary>「前の字幕と重なっています」と出ました。</summary>
+        <p>前の字幕の終了時刻より前に、次の字幕が始まっている状態です。ソフトによっては2つの字幕が同時に表示されたり、片方が消えたりします。前の字幕の終了時刻を早めるか、次の字幕の開始を遅らせてください。</p>
+      </details>
+      <details>
+        <summary>Shift_JIS の字幕ファイルは読めますか？</summary>
+        <p>はい。UTF-8 で読めないファイルは自動的に Shift_JIS として読み込みます。</p>
+      </details>
+      <details>
+        <summary>無料で使えますか？</summary>
+        <p>はい、無料です。サイトは広告収入で運営しています。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav>
+        <a href="index.html">字幕整形ツール</a>
+        <a href="checker.html">字幕チェッカー</a>
+        <a href="about.html">運営者情報・利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <p>&copy; 2026 kairac</p>
+    </div>
+  </footer>
+
+  <script src="checker.js"></script>
+</body>
+</html>
