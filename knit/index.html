@@ -10,8 +10,17 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="ツール"><a href="/">字幕整形</a><a href="/checker">字幕チェッカー</a><a href="/knit/" aria-current="page">編み物計算</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">編み物</span><span class="sep" aria-hidden="true">/</span><span aria-current="page">編み物の割り出し計算</span></nav>
   <header class="site-header">
     <div class="container">
+      <p class="cat-chip cat-knit">編み物のツール</p>
       <h1>編み物の割り出し計算</h1>
       <p class="lead">ゲージ計算、増減目の「段の割り出し」、1段の中での「目の割り出し」をまとめて計算できます。棒針編み・かぎ針編みのどちらにも使えます。</p>
       <nav class="page-nav" aria-label="ページ内リンク">
@@ -142,20 +151,24 @@
         <p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="../contact.html">お問い合わせページ</a>からお知らせください。</p>
       </details>
     </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a></div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <nav>
-        <a href="../index.html">字幕整形ツール</a>
-        <a href="../checker.html">字幕チェッカー</a>
-        <a href="./">編み物の割り出し計算</a>
-        <a href="../about.html">運営者情報・利用規約</a>
-        <a href="../privacy.html">プライバシーポリシー</a>
-        <a href="../contact.html">お問い合わせ</a>
-      </nav>
-      <p>&copy; 2026 kairac</p>
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人のための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a></nav>
+      <nav aria-label="編み物のツール"><h2>編み物</h2><a href="/knit/">編み物の割り出し計算</a></nav>
+      <nav aria-label="サイト情報"><h2>サイト情報</h2><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
     </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
   </footer>
 
   <script src="knit.js"></script>
