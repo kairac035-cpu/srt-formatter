@@ -225,3 +225,10 @@ select { font: inherit; color: var(--text); background: var(--bg); border: 1px s
 .lv-err { color: #c62828; }
 .lv-warn { color: #9a6700; }
 @media (prefers-color-scheme: dark) { .lv-err { color: #ff8a80; } .lv-warn { color: #f5c26b; } }
+
+/* 編み物の割り出し計算 */
+.knit-out { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.knit-out p { margin: 4px 0; }
+.knit-out ul, .knit-out ol { margin: 4px 0 8px; padding-left: 1.4em; }
+.knit-notation { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; display: inline-block; margin: 4px 0 8px; }
+fieldset select { margin-left: 4px; }

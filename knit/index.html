@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>編み物の割り出し計算｜ゲージ計算・増減目（○段ごとに○目）・目の割り出し</title>
+  <meta name="description" content="編み物の割り出し計算ツール。ゲージから目数・段数を計算、編み図とゲージが合わないときの換算、「6-1-4」のような増減目の段の割り出し、1段の中で均等に増し目・減らし目する目の割り出しをブラウザで計算できます。">
+  <link rel="canonical" href="https://kairac.bid/knit/">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>編み物の割り出し計算</h1>
+      <p class="lead">ゲージ計算、増減目の「段の割り出し」、1段の中での「目の割り出し」をまとめて計算できます。棒針編み・かぎ針編みのどちらにも使えます。</p>
+      <nav class="page-nav" aria-label="ページ内リンク">
+        <a href="#gauge">ゲージ計算</a>
+        <a href="#rows">段の割り出し</a>
+        <a href="#stitches">目の割り出し</a>
+        <a href="#notation">「6-1-4」の読み方</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="gauge">
+      <h2>1. ゲージ計算</h2>
+      <p class="hint">10cm四方の試し編み（スワッチ）で数えた目数・段数を入力します。</p>
+      <div class="options-grid">
+        <fieldset>
+          <legend>あなたのゲージ（10cmあたり）</legend>
+          <label>目数 <input class="num" type="number" id="g-st" min="0" step="0.5" placeholder="例 22"> 目</label>
+          <label>段数 <input class="num" type="number" id="g-row" min="0" step="0.5" placeholder="例 30"> 段</label>
+        </fieldset>
+        <fieldset>
+          <legend>作りたいサイズ → 目数・段数</legend>
+          <label>幅 <input class="num" type="number" id="g-w" min="0" step="0.5" placeholder="例 50"> cm</label>
+          <label>丈 <input class="num" type="number" id="g-l" min="0" step="0.5" placeholder="例 60"> cm</label>
+        </fieldset>
+        <fieldset>
+          <legend>編み図とゲージが合わないとき</legend>
+          <label>編み図のゲージ：目数 <input class="num" type="number" id="g-p-st" min="0" step="0.5"> 目</label>
+          <label>編み図のゲージ：段数 <input class="num" type="number" id="g-p-row" min="0" step="0.5"> 段</label>
+          <label>編み図の目数 <input class="num" type="number" id="g-p-count" min="0" step="1"> 目</label>
+          <label>編み図の段数 <input class="num" type="number" id="g-p-rows" min="0" step="1"> 段</label>
+        </fieldset>
+        <fieldset>
+          <legend>目数・段数 → サイズ</legend>
+          <label>目数 <input class="num" type="number" id="g-c-st" min="0" step="1"> 目</label>
+          <label>段数 <input class="num" type="number" id="g-c-row" min="0" step="1"> 段</label>
+        </fieldset>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="g-run">計算する</button></div>
+      <div class="knit-out" id="g-out" hidden></div>
+    </section>
+
+    <section class="panel" id="rows">
+      <h2>2. 段の割り出し（増減目）</h2>
+      <p class="hint">袖下の増し目、アームホールや襟ぐりの減らし目など、決まった段数の中で何段ごとに増減すればよいかを計算します。</p>
+      <div class="options-grid">
+        <fieldset>
+          <legend>増減の内容</legend>
+          <label>種類
+            <select id="r-type"><option value="inc">増し目</option><option value="dec">減らし目</option></select>
+          </label>
+          <label>片側で増減する目数 <input class="num" type="number" id="r-st" min="1" step="1" placeholder="例 10"> 目</label>
+          <label>1回に増減する目数 <input class="num" type="number" id="r-per" min="1" step="1" value="1"> 目</label>
+        </fieldset>
+        <fieldset>
+          <legend>段数</legend>
+          <label>増減する範囲の段数 <input class="num" type="number" id="r-rows" min="1" step="1" placeholder="例 60"> 段</label>
+          <label>そのうち最後の段平 <input class="num" type="number" id="r-flat" min="0" step="1" value="0"> 段</label>
+          <label><input type="checkbox" id="r-wide-first" checked> 間隔の広いほうを先（下）にする</label>
+        </fieldset>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="r-run">計算する</button></div>
+      <div class="knit-out" id="r-out" hidden></div>
+    </section>
+
+    <section class="panel" id="stitches">
+      <h2>3. 目の割り出し（1段の中で均等に増減）</h2>
+      <p class="hint">ゴム編みから本体に移るときの増し目や、帽子のトップの減らし目など、1段の中で均等に増減する位置を計算します。</p>
+      <div class="options-grid">
+        <fieldset>
+          <legend>目数</legend>
+          <label>種類
+            <select id="s-type"><option value="inc">増し目</option><option value="dec">減らし目（2目一度）</option></select>
+          </label>
+          <label>今の目数 <input class="num" type="number" id="s-st" min="1" step="1" placeholder="例 100"> 目</label>
+          <label>増減する目数 <input class="num" type="number" id="s-k" min="1" step="1" placeholder="例 10"> 目</label>
+        </fieldset>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="s-run">計算する</button></div>
+      <div class="knit-out" id="s-out" hidden></div>
+    </section>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠（レクタングル 300×250）</div>
+
+    <section class="panel info article" id="about-gauge">
+      <h2>ゲージとは</h2>
+      <p>ゲージは「10cm四方の中に何目・何段あるか」を表す数字で、同じ編み図でも編む人の手加減や糸、針の太さによって変わります。編み図に書かれたゲージと自分のゲージが違うまま編むと、できあがりのサイズが大きくずれてしまいます。</p>
+      <p>ゲージを測るときは、15cm角ほどの試し編みを編み、軽くスチームアイロンをかけて落ち着かせてから、中央の10cmを数えるのが一般的です。端の目は形が崩れやすいので数に入れません。</p>
+      <p>このツールの「編み図とゲージが合わないとき」に、編み図のゲージと目数・段数を入れると、自分のゲージで同じサイズに仕上げるための目数・段数がわかります。</p>
+    </section>
+
+    <section class="panel info article" id="notation">
+      <h2>「6-1-4」の読み方（増減目の表記）</h2>
+      <p>日本の編み図では、増し目や減らし目を「6-1-4」のように3つの数字で表します。左から順に「段数-目数-回数」を意味し、「6段ごとに1目を4回」増減するという指示です。</p>
+      <ul>
+        <li><strong>6-1-4</strong>：6段ごとに1目増減するのを4回（合計24段・4目）</li>
+        <li><strong>2-2-3</strong>：2段ごとに2目増減するのを3回（合計6段・6目）</li>
+        <li><strong>段平</strong>：増減せずにまっすぐ編む段</li>
+      </ul>
+      <p>編み図は下から上へ編み進めるので、表記も下に書かれたものから順に編みます。段の割り出しの結果に出る表記も、この並び方に合わせています。</p>
+      <h3>割り出しの計算方法</h3>
+      <p>たとえば60段のあいだに10回増し目をするとき、60 ÷ 10 = 6 なので「6-1-10」になります。割り切れない場合は、たとえば54段で10回なら 54 ÷ 10 = 5 あまり 4 となり、「6段ごとを4回」と「5段ごとを6回」に分けます（6×4 + 5×6 = 54段）。このツールはこの計算を自動で行います。</p>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details>
+        <summary>かぎ針編みにも使えますか？</summary>
+        <p>はい。ゲージ計算と段の割り出しは、棒針編み・かぎ針編みのどちらにも使えます。目の割り出しの「2目一度」は、かぎ針編みでは「2目一度（細編み2目一度など）」に読み替えてください。</p>
+      </details>
+      <details>
+        <summary>計算結果の目数が奇数になりました。</summary>
+        <p>ゴム編みや模様編みでは、模様の繰り返し数に合わせて目数を調整する必要があります。計算結果を目安に、近い数で模様が合う目数を選んでください。</p>
+      </details>
+      <details>
+        <summary>左右両方で増し目をする場合はどう入力しますか？</summary>
+        <p>段の割り出しには「片側で増減する目数」を入力してください。両側で同じ段に増減するので、全体では2倍の目数が増減します。</p>
+      </details>
+      <details>
+        <summary>入力した数字は保存されますか？</summary>
+        <p>いいえ。計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信・保存されることはありません。</p>
+      </details>
+      <details>
+        <summary>無料で使えますか？</summary>
+        <p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="../contact.html">お問い合わせページ</a>からお知らせください。</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav>
+        <a href="../index.html">字幕整形ツール</a>
+        <a href="../checker.html">字幕チェッカー</a>
+        <a href="./">編み物の割り出し計算</a>
+        <a href="../about.html">運営者情報・利用規約</a>
+        <a href="../privacy.html">プライバシーポリシー</a>
+        <a href="../contact.html">お問い合わせ</a>
+      </nav>
+      <p>&copy; 2026 kairac</p>
+    </div>
+  </footer>
+
+  <script src="knit.js"></script>
+</body>
+</html>
