@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTubeの字幕をSRTで書き出して整える方法｜kairac tools</title>
+  <meta name="description" content="YouTube Studioの自動字幕をSRTファイルとしてダウンロードし、読みやすく整えてから再アップロードするまでの流れを解説します。">
+  <link rel="canonical" href="https://kairac.bid/youtube-srt">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="ツール"><a href="/">字幕整形</a><a href="/checker">字幕チェッカー</a><a href="/knit/">編み物計算</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/">字幕・動画</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">YouTubeの字幕をSRTで書き出して整える方法</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-video">字幕・動画の読みもの</p>
+      <h1>YouTubeの字幕をSRTで書き出して整える方法</h1>
+      <p class="lead">YouTubeの自動字幕は手軽ですが、日本語では句読点や改行が不自然なことも少なくありません。自分の動画の字幕をSRTファイルとして書き出し、整えてから戻す流れをまとめました。</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel info article">
+      <h2>1. YouTube Studio から字幕をダウンロードする</h2>
+      <ol>
+        <li>YouTube Studio を開き、左のメニューから「字幕」を選びます。</li>
+        <li>字幕を整えたい動画を選びます。</li>
+        <li>ダウンロードしたい言語の行で、字幕の「編集」を開きます。</li>
+        <li>その他のオプション（︙）から「字幕をダウンロード」を選び、形式に「.srt」を選びます。</li>
+      </ol>
+      <p class="hint">YouTube Studio の画面やメニュー名は変更されることがあります。見つからない場合は YouTube ヘルプの「字幕を追加する」のページを確認してください。字幕をダウンロードできるのは、自分が管理しているチャンネルの動画だけです。</p>
+    </section>
+
+    <section class="panel info article">
+      <h2>2. 字幕を整える</h2>
+      <p>ダウンロードした SRT ファイルを<a href="/">字幕（SRT）整形ツール</a>に読み込むと、次のような作業をまとめて行えます。</p>
+      <ul>
+        <li>番号の振り直し</li>
+        <li>「えー」「あの」などの言いよどみの削除</li>
+        <li>1行の文字数に合わせた改行</li>
+        <li>タイムコードのずれの修正</li>
+      </ul>
+      <p>整えたあとは、<a href="/checker">日本語字幕チェッカー</a>で読みやすさを確認しておくと安心です。日本語の音声をそのまま字幕にする場合は、「日本語音声の字幕」のプリセット（1秒7文字・1行16文字まで）が目安になります。</p>
+    </section>
+
+    <section class="panel info article">
+      <h2>3. YouTube に字幕を戻す</h2>
+      <ol>
+        <li>YouTube Studio の「字幕」から同じ動画を開きます。</li>
+        <li>言語を選び、「ファイルをアップロード」を選びます。</li>
+        <li>「タイミングあり」を選んで、整えた SRT ファイルをアップロードし、保存します。</li>
+      </ol>
+      <p>自動字幕とは別の字幕として公開されるので、視聴者は整えた字幕を選んで見られるようになります。</p>
+    </section>
+
+    <section class="panel info article">
+      <h2>うまくいかないときは</h2>
+      <ul>
+        <li><strong>文字化けする</strong>：ファイルの文字コードを UTF-8 にしてからアップロードしてください。整形ツールの出力は UTF-8 です。</li>
+        <li><strong>字幕が表示されない時間がある</strong>：前後の字幕と表示時間が重なっていないか、字幕チェッカーで確認してください。</li>
+        <li><strong>行が長すぎて画面からはみ出す</strong>：整形ツールの「1行の最大文字数」で改行を入れてください。</li>
+      </ul>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a><a class="tool-card cat-knit" href="/knit/"><strong>編み物の割り出し計算</strong><span>ゲージ計算、「6-1-4」の段の割り出し、目の割り出し。</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人のための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav>
+      <nav aria-label="編み物のツール"><h2>編み物</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav>
+      <nav aria-label="サイト情報"><h2>サイト情報</h2><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+</body>
+</html>

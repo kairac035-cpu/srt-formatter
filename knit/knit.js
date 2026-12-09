@@ -127,6 +127,54 @@
     show('s-out', html + '<p class="hint">輪編みの場合も同じ配置で使えます。模様に合わせて前後にずらしても問題ありません。</p>');
   }
 
+
+  // ---------- 4. 毛糸の必要量 ----------
+  const partsBox = $('y-parts');
+  function addPart(name = '', w = '', h = '', n = 1) {
+    const row = document.createElement('div');
+    row.className = 'part-row';
+    row.innerHTML = `<input type="text" class="p-name" placeholder="パーツ名" aria-label="パーツ名">
+      <input class="num p-w" type="number" min="0" step="0.5" aria-label="幅（cm）"> ×
+      <input class="num p-h" type="number" min="0" step="0.5" aria-label="丈（cm）"> cm ×
+      <input class="num p-n" type="number" min="1" step="1" aria-label="枚数"> 枚
+      <button type="button" class="p-del" aria-label="このパーツを削除">削除</button>`;
+    row.querySelector('.p-name').value = name;
+    row.querySelector('.p-w').value = w;
+    row.querySelector('.p-h').value = h;
+    row.querySelector('.p-n').value = n;
+    row.querySelector('.p-del').addEventListener('click', () => row.remove());
+    partsBox.appendChild(row);
+  }
+  addPart('前身頃'); addPart('後ろ身頃'); addPart('袖', '', '', 2);
+  $('y-add').addEventListener('click', () => addPart());
+  function yarn() {
+    const sw = num('y-sw'), sh = num('y-sh'), sg = num('y-sg'), ball = num('y-ball');
+    const margin = (num('y-margin') || 0) / 100;
+    if (!(sw > 0 && sh > 0 && sg > 0)) return err('y-out', '試し編みの大きさと重さを入力してください。');
+    if (!(ball > 0)) return err('y-out', '毛糸1玉の重さを入力してください。');
+    let area = 0; const lines = [];
+    partsBox.querySelectorAll('.part-row').forEach((r) => {
+      const w = parseFloat(r.querySelector('.p-w').value), h = parseFloat(r.querySelector('.p-h').value);
+      const n = parseInt(r.querySelector('.p-n').value, 10) || 1;
+      if (w > 0 && h > 0) {
+        area += w * h * n;
+        const nm = r.querySelector('.p-name').value.trim() || 'パーツ';
+        lines.push(`${nm.replace(/[<>&]/g, '')}：${fmt(w)}×${fmt(h)}cm × ${n}枚`);
+      }
+    });
+    if (!area) return err('y-out', 'パーツの幅と丈を1つ以上入力してください。');
+    const gPerCm2 = sg / (sw * sh);
+    const base = area * gPerCm2, total = base * (1 + margin);
+    const balls = Math.ceil(total / ball);
+    show('y-out', `
+      <p>作品の面積：約${Math.round(area).toLocaleString()}cm²（${lines.join('、')}）</p>
+      <p>必要な毛糸：約<strong>${Math.round(total)}g</strong>（予備${Math.round(margin * 100)}%込み、計算値${Math.round(base)}g）</p>
+      <p>1玉${fmt(ball)}gの毛糸で <strong>${balls}玉</strong></p>
+      <p class="hint">同じ色の毛糸は製造ロットで色味が変わることがあるため、必要な玉数はまとめて買っておくと安心です。</p>`);
+    if ($('y-pr').querySelector('a')) $('y-pr').hidden = false;
+  }
+  $('y-run').addEventListener('click', yarn);
+
   $('g-run').addEventListener('click', gauge);
   $('r-run').addEventListener('click', rows);
   $('s-run').addEventListener('click', stitches);

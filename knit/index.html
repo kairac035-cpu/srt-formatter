@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>編み物の割り出し計算｜ゲージ計算・増減目（○段ごとに○目）・目の割り出し</title>
-  <meta name="description" content="編み物の割り出し計算ツール。ゲージから目数・段数を計算、編み図とゲージが合わないときの換算、「6-1-4」のような増減目の段の割り出し、1段の中で均等に増し目・減らし目する目の割り出しをブラウザで計算できます。">
+  <meta name="description" content="編み物の割り出し計算ツール。毛糸の必要量の見積もりにも対応。ゲージから目数・段数を計算、編み図とゲージが合わないときの換算、「6-1-4」のような増減目の段の割り出し、1段の中で均等に増し目・減らし目する目の割り出しをブラウザで計算できます。">
   <link rel="canonical" href="https://kairac.bid/knit/">
   <link rel="stylesheet" href="../style.css">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
@@ -22,11 +22,12 @@
     <div class="container">
       <p class="cat-chip cat-knit">編み物のツール</p>
       <h1>編み物の割り出し計算</h1>
-      <p class="lead">ゲージ計算、増減目の「段の割り出し」、1段の中での「目の割り出し」をまとめて計算できます。棒針編み・かぎ針編みのどちらにも使えます。</p>
+      <p class="lead">ゲージ計算、増減目の「段の割り出し」、1段の中での「目の割り出し」、毛糸の必要量をまとめて計算できます。棒針編み・かぎ針編みのどちらにも使えます。</p>
       <nav class="page-nav" aria-label="ページ内リンク">
         <a href="#gauge">ゲージ計算</a>
         <a href="#rows">段の割り出し</a>
         <a href="#stitches">目の割り出し</a>
+        <a href="#yarn">毛糸の必要量</a>
         <a href="#notation">「6-1-4」の読み方</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -105,6 +106,34 @@
       <div class="knit-out" id="s-out" hidden></div>
     </section>
 
+    <section class="panel" id="yarn">
+      <h2>4. 毛糸の必要量</h2>
+      <p class="hint">試し編み（スワッチ）の重さから、作品全体に必要な毛糸の重さと玉数を見積もります。キッチンスケールで量れば十分です。</p>
+      <div class="options-grid">
+        <fieldset>
+          <legend>試し編みと毛糸</legend>
+          <label>試し編みの大きさ <input class="num" type="number" id="y-sw" min="1" step="0.5" value="15"> × <input class="num" type="number" id="y-sh" min="1" step="0.5" value="15"> cm</label>
+          <label>試し編みの重さ <input class="num" type="number" id="y-sg" min="0" step="0.1" placeholder="例 9"> g</label>
+          <label>毛糸1玉の重さ <input class="num" type="number" id="y-ball" min="1" step="1" value="40"> g</label>
+          <label>予備 <input class="num" type="number" id="y-margin" min="0" step="1" value="10"> %</label>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>作品のパーツ（幅 × 丈 × 枚数）</legend>
+          <div id="y-parts"></div>
+          <button type="button" id="y-add">パーツを追加</button>
+          <p class="hint">袖のように台形のパーツは、上下の幅の平均を入れてください。</p>
+        </fieldset>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="y-run">計算する</button></div>
+      <div class="knit-out" id="y-out" hidden></div>
+      <!-- アフィリエイト枠: 楽天アフィリエイトのリンクが決まったら hidden を外してリンクを差し込む -->
+      <aside class="pr-box" id="y-pr" hidden>
+        <p class="pr-label">PR</p>
+        <p>計算した量の毛糸は、毛糸専門店でまとめて探せます。</p>
+        <p class="pr-links"></p>
+      </aside>
+    </section>
+
     <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
     <div class="ad-slot" aria-label="広告" hidden>広告枠（レクタングル 300×250）</div>
 
@@ -151,6 +180,12 @@
         <p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="../contact.html">お問い合わせページ</a>からお知らせください。</p>
       </details>
     </section>
+    <section class="panel info" id="guides">
+      <h2>読みもの</h2>
+      <ul>
+        <li><a href="sleeve">袖の増し目の割り出し方（計算例つき）</a></li>
+      </ul>
+    </section>
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">ほかのツール</h2>
       <div class="tool-grid"><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a></div>
@@ -164,8 +199,8 @@
         <p class="footer-brand">kairac tools</p>
         <p class="footer-note">ブラウザだけで動く、つくる人のための小さな道具箱。入力した内容はサーバーに送信されません。</p>
       </div>
-      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a></nav>
-      <nav aria-label="編み物のツール"><h2>編み物</h2><a href="/knit/">編み物の割り出し計算</a></nav>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav>
+      <nav aria-label="編み物のツール"><h2>編み物</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav>
       <nav aria-label="サイト情報"><h2>サイト情報</h2><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
     </div>
     <p class="container copyright">&copy; 2026 kairac</p>

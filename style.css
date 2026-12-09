@@ -267,3 +267,11 @@ fieldset select { margin-left: 4px; }
 .copyright { color: var(--muted); font-size: .8rem; margin-top: 18px; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 毛糸の必要量・PR枠 */
+.part-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.part-row .p-name { width: 8em; }
+.part-row input[type="text"] { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.pr-box { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--border); border-radius: 8px; }
+.pr-box p { margin: 4px 0; }
+.pr-label { display: inline-block; font-size: .75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
