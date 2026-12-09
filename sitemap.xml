@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kairac.bid/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://kairac.bid/checker</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://kairac.bid/knit/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/tools</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/checker</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/video/convert</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/video/reading-time</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/video/bitrate</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kairac.bid/youtube-srt</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/knit/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/knit/needles</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/knit/counter</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kairac.bid/knit/sleeve</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/sewing/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/fishing/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/cooking/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/dilution/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://kairac.bid/diy/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kairac.bid/about</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://kairac.bid/privacy</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://kairac.bid/contact</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://kairac.bid/contact</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

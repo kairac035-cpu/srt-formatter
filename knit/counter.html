@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>段数カウンター｜編み物の目数・段数をタップで数える｜kairac tools</title>
+  <meta name="description" content="編み物の段数・目数をタップで数えるWebカウンター。複数のカウンター、目標の段数、画面の自動消灯の防止に対応。数はブラウザに自動保存され、次に開いたときも続きから数えられます。">
+  <link rel="canonical" href="https://kairac.bid/knit/counter">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video">字幕・動画</a><a href="/tools#knit" aria-current="page">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#knit">編み物・手芸</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">段数カウンター</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-knit">編み物・手芸のツール</p>
+      <h1>段数カウンター</h1>
+      <p class="lead">編み物の段数や模様の回数を、タップで数えるカウンターです。数はこのブラウザに自動で保存されるので、閉じても続きから数えられます。</p>
+      <nav class="page-nav" aria-label="ページ内リンク"><a href="#tool">カウンター</a><a href="#howto">使い方のコツ</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="tool">
+      <h2>カウンター</h2>
+      <div id="ct-list" class="counter-list"></div>
+      <div class="actions">
+        <button type="button" id="ct-add">カウンターを追加</button>
+        <label><input type="checkbox" id="ct-wake"> 画面を消さない</label>
+      </div>
+      <p class="hint">数はこの端末のこのブラウザだけに保存されます。別の端末や、閲覧履歴を消したあとには引き継がれません。</p>
+    </section>
+
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>手元で数えたいときは、編み針に付けられる段数計（目数段数記録器）も便利です。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%25AE%25B5%25E6%2595%25B0%25E8%25A8%2588%2520%25E7%25B7%25A8%25E3%2581%25BF%25E7%2589%25A9%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で段数計を探す</a>　<a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B9%25E3%2583%2586%25E3%2583%2583%25E3%2583%2581%25E3%2583%259E%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25BC%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">ステッチマーカーを探す</a></p>
+    </aside>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠</div>
+
+    <section class="panel info article" id="howto">
+      <h2>使い方のコツ</h2>
+      <ul>
+        <li><strong>段数と模様を分けて数える</strong>：「段数」とは別に「模様の回数」や「増し目の回数」のカウンターを追加すると、編み図のどこにいるか迷いにくくなります。</li>
+        <li><strong>目標を入れておく</strong>：目標の段数を入れると、あと何段かが表示され、到達すると色が変わります。増減目の段は<a href="/knit/">編み物の割り出し計算</a>で求められます。</li>
+        <li><strong>画面を消さない</strong>：スマートフォンで使うときは「画面を消さない」にチェックを入れると、編んでいる途中で画面が暗くなりません（対応しているブラウザのみ）。</li>
+        <li><strong>押し間違えたら</strong>：「−1」で1つ戻せます。「0に戻す」は誤操作を防ぐため、2回続けて押したときだけ0になります。</li>
+      </ul>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details><summary>数が消えてしまいました。</summary><p>ブラウザの閲覧履歴やサイトデータを削除すると、保存した数も消えます。また、シークレットモードでは保存されません。</p></details><details><summary>パソコンとスマホで同じ数を使えますか？</summary><p>数は端末ごとのブラウザに保存されるため、端末間では共有されません。</p></details>
+      <details><summary>入力した内容は保存・送信されますか？</summary><p>計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信されることはありません。</p></details>
+      <details><summary>無料で使えますか？</summary><p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="/contact">お問い合わせ</a>からお知らせください。</p></details>
+    </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-knit" href="/knit/"><strong>編み物の割り出し計算</strong><span>ゲージ計算、「6-1-4」の段の割り出し、毛糸の必要量。</span></a><a class="tool-card cat-knit" href="/knit/needles"><strong>編み針の号数換算表</strong><span>棒針・かぎ針・レース針の号数とmm、USサイズ。</span></a><a class="tool-card cat-knit" href="/sewing/"><strong>生地の用尺計算</strong><span>パーツのサイズと生地幅から、必要な生地の長さを計算。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+  <script src="counter.js"></script>
+</body>
+</html>

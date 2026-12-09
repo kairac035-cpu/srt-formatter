@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>動画のファイルサイズ・ビットレート計算｜kairac tools</title>
+  <meta name="description" content="動画の長さとビットレートからファイルサイズを計算、逆に容量制限に収めるためのビットレートを計算します。アップロードやメール添付の容量対策に。">
+  <link rel="canonical" href="https://kairac.bid/video/bitrate">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video" aria-current="page">字幕・動画</a><a href="/tools#knit">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#video">字幕・動画</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">動画のファイルサイズ・ビットレート計算</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-video">字幕・動画のツール</p>
+      <h1>動画のファイルサイズ・ビットレート計算</h1>
+      <p class="lead">動画の長さとビットレートからファイルサイズを、逆に「この容量に収めたい」ときに必要なビットレートを計算します。</p>
+      <nav class="page-nav" aria-label="ページ内リンク"><a href="#size">サイズを計算</a><a href="#rate">ビットレートを計算</a><a href="#about">計算のしくみ</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="size">
+      <h2>1. ビットレートからファイルサイズを計算</h2>
+      <div class="options-grid">
+        <fieldset><legend>動画の長さ</legend><div class="row-inputs"><input class="num" type="number" id="bs-h" min="0" value="0"> 時間 <input class="num" type="number" id="bs-m" min="0" max="59" value="10"> 分 <input class="num" type="number" id="bs-s" min="0" max="59" value="0"> 秒</div></fieldset>
+        <fieldset><legend>ビットレート</legend>
+          <label>映像 <input class="num" type="number" id="bs-video" min="0" step="0.1" value="8"> <select id="bs-unit"><option value="mbps">Mbps</option><option value="kbps">kbps</option></select></label>
+          <label>音声 <input class="num" type="number" id="bs-audio" min="0" step="1" value="128"> kbps</label>
+        </fieldset>
+      </div>
+      <div class="result" id="bs-out" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" id="rate">
+      <h2>2. 容量に収めるためのビットレートを計算</h2>
+      <div class="options-grid">
+        <fieldset><legend>動画の長さ</legend><div class="row-inputs"><input class="num" type="number" id="br-h" min="0" value="0"> 時間 <input class="num" type="number" id="br-m" min="0" max="59" value="10"> 分 <input class="num" type="number" id="br-s" min="0" max="59" value="0"> 秒</div></fieldset>
+        <fieldset><legend>目標のファイルサイズ</legend>
+          <label><input class="num" type="number" id="br-size" min="0" step="1" value="100"> <select id="br-unit"><option value="mb">MB</option><option value="gb">GB</option></select></label>
+          <label>音声 <input class="num" type="number" id="br-audio" min="0" step="1" value="128"> kbps</label>
+          <label>余裕 <input class="num" type="number" id="br-margin" min="0" max="50" step="1" value="5"> %</label>
+        </fieldset>
+      </div>
+      <div class="result" id="br-out" aria-live="polite"></div>
+    </section>
+
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>長い動画を扱うときは、外付けSSDやHDDがあると書き出しや保存が楽になります。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%25A4%2596%25E4%25BB%2598%25E3%2581%2591SSD%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で外付けSSDを探す</a></p>
+    </aside>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠</div>
+
+    <section class="panel info article" id="about">
+      <h2>計算のしくみ</h2>
+      <p>ビットレートは「1秒あたりのデータ量」で、単位の kbps は1秒あたり1,000ビットを表します。ファイルサイズは次の式でおおよそ計算できます。</p>
+      <p><code>ファイルサイズ（バイト）＝（映像ビットレート ＋ 音声ビットレート）× 秒数 ÷ 8</code></p>
+      <p>8で割るのは、1バイトが8ビットだからです。たとえば映像8Mbps・音声128kbpsで10分の動画なら、(8,000 + 128) × 1,000 × 600 ÷ 8 ≒ 610MB になります。</p>
+      <h3>実際のサイズが計算と少し違う理由</h3>
+      <ul>
+        <li>MP4 などの入れ物（コンテナ）には、映像と音声以外の管理情報が含まれます。</li>
+        <li>可変ビットレート（VBR）で書き出すと、場面によってデータ量が変わり、指定した値の前後になります。</li>
+        <li>パソコンによっては 1MB を 1,048,576 バイトとして表示するため、数%小さく見えることがあります。</li>
+      </ul>
+      <p>容量制限ぎりぎりに収めたいときは、「余裕」を5〜10%取っておくと安心です。</p>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details><summary>Mbps と MB/s の違いは？</summary><p>Mbps は1秒あたりのメガ「ビット」、MB/s は1秒あたりのメガ「バイト」です。1バイト＝8ビットなので、8Mbps は 1MB/s にあたります。</p></details><details><summary>画質を落とさずに容量を減らすには？</summary><p>解像度やフレームレートを下げる、H.265 など圧縮効率の高い形式で書き出す、といった方法があります。ビットレートを下げすぎると動きの多い場面でブロックノイズが出やすくなります。</p></details>
+      <details><summary>入力した内容は保存・送信されますか？</summary><p>計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信されることはありません。</p></details>
+      <details><summary>無料で使えますか？</summary><p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="/contact">お問い合わせ</a>からお知らせください。</p></details>
+    </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a><a class="tool-card cat-video" href="/video/convert"><strong>字幕ファイル形式の変換</strong><span>SRT・VTT・SBV・テキストを相互に変換。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+  <script src="bitrate.js"></script>
+</body>
+</html>

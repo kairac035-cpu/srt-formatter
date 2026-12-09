@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>希釈計算｜○倍希釈・%濃度に必要な原液と水の量｜kairac tools</title>
+  <meta name="description" content="液体肥料・農薬・洗剤・消毒液などを薄めるときの希釈計算。「1000倍希釈を2L」「0.05%を1L」に必要な原液と水の量、原液に加える水の量を計算します。">
+  <link rel="canonical" href="https://kairac.bid/dilution/">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video">字幕・動画</a><a href="/tools#knit">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen" aria-current="page">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#kitchen">料理・暮らし</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">希釈計算</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-kitchen">料理・暮らしのツール</p>
+      <h1>希釈計算</h1>
+      <p class="lead">「1000倍に薄めて2L作りたい」「0.05%の液を1L作りたい」ときに、原液と水の量を計算します。園芸の液肥や、掃除の洗剤を薄めるときに。</p>
+      <nav class="page-nav" aria-label="ページ内リンク"><a href="#times">○倍に薄める</a><a href="#times-rev">原液から水の量</a><a href="#percent">%濃度で薄める</a><a href="#about">希釈の基本と注意</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="times">
+      <h2>1. ○倍に薄める（仕上がりの量から）</h2>
+      <div class="row-inputs"><input class="num" type="number" id="dt-k" min="1" step="1" value="1000" aria-label="倍率"> 倍の液を <input class="num" type="number" id="dt-v" min="0" step="0.1" value="2" aria-label="作りたい量"> <select id="dt-vu"><option value="l">L</option><option value="ml">ml</option></select> 作りたい</div>
+      <p class="result" id="dt-out" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="times-rev">
+      <h2>2. 原液の量から、加える水の量を出す</h2>
+      <div class="row-inputs">原液 <input class="num" type="number" id="dr-a" min="0" step="0.1" value="5" aria-label="原液の量"> <select id="dr-au"><option value="ml">ml</option><option value="l">L</option></select> を <input class="num" type="number" id="dr-k" min="1" step="1" value="500" aria-label="倍率"> 倍に薄める</div>
+      <p class="result" id="dr-out" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="percent">
+      <h2>3. %濃度で薄める</h2>
+      <div class="row-inputs">原液の濃度 <input class="num" type="number" id="dp-c0" min="0" step="0.1" value="6" aria-label="原液の濃度"> % → 目標 <input class="num" type="number" id="dp-c1" min="0" step="0.01" value="0.05" aria-label="目標の濃度"> % を <input class="num" type="number" id="dp-v" min="0" step="0.1" value="1" aria-label="作りたい量"> <select id="dp-vu"><option value="l">L</option><option value="ml">ml</option></select></div>
+      <p class="result" id="dp-out" aria-live="polite"></p>
+      <p class="hint">原液の濃度は製品のラベルで確認してください。</p>
+    </section>
+
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>液肥や薬剤を正確に量るには、目盛り付きの計量カップや噴霧器があると便利です。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%2599%25B4%25E9%259C%25A7%25E5%2599%25A8%2520%25E5%259C%2592%25E8%258A%25B8%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で噴霧器を探す</a>　<a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E6%25B6%25B2%25E4%25BD%2593%25E8%2582%25A5%25E6%2596%2599%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">液体肥料を探す</a></p>
+    </aside>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠</div>
+
+    <section class="panel info article" id="about">
+      <h2>希釈の基本と注意</h2>
+      <p>「○倍希釈」は、原液を全体の○分の1の量にするという意味です。たとえば1000倍希釈の液を1L（1000ml）作るなら、原液は1ml、水は999mlです。厳密には「原液1：水999」ですが、倍率が大きい場合は「水1Lに原液1ml」と考えても差はわずかです。</p>
+      <h3>安全に使うために</h3>
+      <ul>
+        <li>農薬・殺虫剤・消毒液は、必ず製品のラベルに書かれた希釈倍率と使用方法を守ってください。このツールは計算の補助で、適切な倍率を判断するものではありません。</li>
+        <li>塩素系の製品と酸性タイプの製品（クエン酸・酢など）を混ぜると、有毒なガスが発生して危険です。同じ容器を続けて使わないでください。</li>
+        <li>薄めた液は時間がたつと効果が落ちるものがあります。必要な分だけ作り、作り置きは製品の表示に従ってください。</li>
+        <li>計量には、料理用と分けた計量カップやスポイトを使いましょう。</li>
+      </ul>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details><summary>小さじ1は何mlですか？</summary><p>小さじ1は5ml、大さじ1は15mlです。原液が少量のときは、結果に小さじの杯数も表示します。</p></details><details><summary>「500倍」と「0.2%」は同じですか？</summary><p>原液を水で薄めるという意味では、500倍は全体に占める原液の割合が0.2%なので同じです。ただし、製品の濃度表示が有効成分の濃度を指す場合は、%濃度の計算（3番）を使ってください。</p></details>
+      <details><summary>入力した内容は保存・送信されますか？</summary><p>計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信されることはありません。</p></details>
+      <details><summary>無料で使えますか？</summary><p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="/contact">お問い合わせ</a>からお知らせください。</p></details>
+    </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-kitchen" href="/cooking/"><strong>レシピの分量換算</strong><span>人数に合わせた分量、大さじ・小さじ⇄g、米の合。</span></a><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+  <script src="dilution.js"></script>
+</body>
+</html>

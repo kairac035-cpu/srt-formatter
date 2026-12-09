@@ -275,3 +275,51 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .pr-box { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--border); border-radius: 8px; }
 .pr-box p { margin: 4px 0; }
 .pr-label { display: inline-block; font-size: .75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; }
+
+/* カテゴリ追加・ツール一覧 */
+:root { --cat-fish: #2f6690; --cat-kitchen: #557a26; --cat-diy: #8a5a2b; }
+@media (prefers-color-scheme: dark) { :root { --cat-fish: #7fb2d9; --cat-kitchen: #a5c36d; --cat-diy: #d1a173; } }
+.cat-fish { --cat: var(--cat-fish); }
+.cat-kitchen { --cat: var(--cat-kitchen); }
+.cat-diy { --cat: var(--cat-diy); }
+.cat-chip.cat-fish { color: var(--cat-fish); }
+.cat-chip.cat-kitchen { color: var(--cat-kitchen); }
+.cat-chip.cat-diy { color: var(--cat-diy); }
+.hub-section { margin: 8px 0 28px; scroll-margin-top: 12px; }
+.hub-section h2 { font-size: 1.15rem; display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.cat-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cat); display: inline-block; }
+.hub-articles { margin: 10px 0 0; padding-left: 1.2em; font-size: .92rem; }
+.more-tools { margin: 10px 0 0; font-size: .9rem; }
+.footer-grid { grid-template-columns: 1.6fr repeat(5, 1fr); }
+.footer-info { margin-top: 10px; }
+.footer-info a { display: block; color: var(--muted); font-size: .85rem; text-decoration: none; padding: 1px 0; }
+.footer-info a:hover { color: var(--accent); }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
+/* 共通の結果表示 */
+.result { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.result p { margin: 4px 0; }
+.big { font-size: 1.5rem; font-weight: 700; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+.data-table th { color: var(--muted); font-weight: 600; }
+.data-table tr.hit td { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.row-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.row-inputs input[type="text"] { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; width: 8em; }
+/* 段数カウンター */
+.counter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.counter { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--bg); }
+.counter.done { border-color: var(--accent); }
+.counter-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.counter-head .ct-name { font: inherit; font-weight: 700; width: 9em; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; }
+.counter-head .ct-name:hover, .counter-head .ct-name:focus { border-color: var(--border); }
+.ct-goal-wrap { font-size: .85rem; color: var(--muted); }
+.ct-plus { display: flex; flex-direction: column; align-items: center; width: 100%; margin: 10px 0 4px; padding: 18px 0; border-radius: 10px; border: 2px solid var(--cat-knit); background: var(--panel); color: var(--text); cursor: pointer; touch-action: manipulation; }
+.ct-value { font-size: 3.2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ct-sub { font-size: .8rem; color: var(--muted); }
+.ct-progress { min-height: 1.2em; font-size: .85rem; color: var(--muted); margin: 2px 0 6px; }
+.counter-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.layout { margin: 10px 0 0; color: var(--muted); }
+[hidden] { display: none !important; }
+.hub-articles a { color: var(--accent); }

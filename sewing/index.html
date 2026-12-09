@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生地の用尺計算｜洋裁で必要な生地の長さ（m）を計算｜kairac tools</title>
+  <meta name="description" content="洋裁・ハンドメイドで必要な生地の長さ（用尺）を計算します。パーツのサイズと枚数、縫い代、生地幅（90cm・110cm・148cmなど）から、何m買えばよいかと配置の例を表示します。">
+  <link rel="canonical" href="https://kairac.bid/sewing/">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video">字幕・動画</a><a href="/tools#knit" aria-current="page">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#knit">編み物・手芸</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">生地の用尺計算</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-knit">編み物・手芸のツール</p>
+      <h1>生地の用尺計算</h1>
+      <p class="lead">作りたいもののパーツと生地幅を入れると、何mの生地を買えばよいかを計算し、配置の例を図で表示します。</p>
+      <nav class="page-nav" aria-label="ページ内リンク"><a href="#tool">計算</a><a href="#about">用尺の考え方</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="tool">
+      <h2>パーツと生地を入力</h2>
+      <div class="options-grid">
+        <fieldset class="wide">
+          <legend>パーツ（できあがりのサイズ）</legend>
+          <div id="sw-parts"></div>
+          <button type="button" id="sw-add">パーツを追加</button>
+        </fieldset>
+        <fieldset>
+          <legend>生地</legend>
+          <label>生地幅 <select id="sw-width">
+            <option value="90">90cm</option><option value="110" selected>110cm（シングル幅）</option><option value="112">112cm</option><option value="120">120cm</option><option value="148">148cm（ダブル幅）</option><option value="150">150cm</option><option value="custom">自分で入力</option>
+          </select></label>
+          <label id="sw-custom-wrap" hidden><input class="num" type="number" id="sw-custom" min="10" step="1" value="110"> cm</label>
+        </fieldset>
+        <fieldset>
+          <legend>縫い代・余裕</legend>
+          <label>縫い代（片側） <input class="num" type="number" id="sw-sa" min="0" step="0.5" value="1"> cm</label>
+          <label>余裕（柄合わせ・縮み） <input class="num" type="number" id="sw-margin" min="0" step="1" value="10"> %</label>
+          <label><input type="checkbox" id="sw-rot"> 向きを変えて配置してよい（無地・地の目を気にしない場合）</label>
+        </fieldset>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="sw-run">計算する</button></div>
+      <div class="result" id="sw-out" hidden aria-live="polite"></div>
+    </section>
+
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>用尺がわかったら、生地はネットでも幅と長さを指定して買えます。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E7%2594%259F%25E5%259C%25B0%2520%25E5%2588%2587%25E3%2582%258A%25E5%25A3%25B2%25E3%2582%258A%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で生地を探す</a></p>
+    </aside>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠</div>
+
+    <section class="panel info article" id="about">
+      <h2>用尺の考え方</h2>
+      <p>「用尺（ようじゃく）」は、作品を作るのに必要な生地の長さのことです。生地は決まった幅で売られていて、お店では長さ（10cm単位や50cm単位）で切り売りされます。パーツを生地幅の中にどう並べるかで、必要な長さが変わります。</p>
+      <h3>計算の前提</h3>
+      <ul>
+        <li>パーツは長方形として扱い、入力したサイズの四辺に縫い代を加えます。曲線の多い型紙は、型紙がちょうど収まる長方形の大きさを入れてください。</li>
+        <li>初期設定では、パーツは入力した向きのまま並べます。服地は「地の目」（たて糸の方向）に合わせて裁つのが基本のためです。</li>
+        <li>柄合わせが必要な生地や、水通しで縮む生地は、余裕を多めにしてください。</li>
+      </ul>
+      <h3>生地幅の目安</h3>
+      <p>コットンやリネンは110cm前後の「シングル幅」、ウールやニット地は140〜150cmの「ダブル幅」が多く見られます。購入前に、お店の表示で生地幅を確認してください。</p>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details><summary>型紙の用尺と違う結果になりました。</summary><p>市販の型紙に書かれた用尺は、パーツの形に合わせて隙間なく並べた長さです。このツールはパーツを長方形として並べるため、やや多めに出ることがあります。迷ったときは多めに買っておくと安心です。</p></details><details><summary>左右対称のパーツはどう入力しますか？</summary><p>「前」を2枚のように、枚数で入力してください。</p></details>
+      <details><summary>入力した内容は保存・送信されますか？</summary><p>計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信されることはありません。</p></details>
+      <details><summary>無料で使えますか？</summary><p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="/contact">お問い合わせ</a>からお知らせください。</p></details>
+    </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-knit" href="/knit/"><strong>編み物の割り出し計算</strong><span>ゲージ計算、「6-1-4」の段の割り出し、毛糸の必要量。</span></a><a class="tool-card cat-knit" href="/knit/needles"><strong>編み針の号数換算表</strong><span>棒針・かぎ針・レース針の号数とmm、USサイズ。</span></a><a class="tool-card cat-knit" href="/knit/counter"><strong>段数カウンター</strong><span>編みながらタップで数える。複数カウンター・自動保存。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+  <script src="sewing.js"></script>
+</body>
+</html>
