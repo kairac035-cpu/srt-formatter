@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRTファイルとは（書き方・開き方）｜kairac tools</title>
+  <meta name="description" content="SRTファイル（.srt）とは何か、書き方の決まり、よくある間違い、開き方とYouTubeや動画編集ソフトでの使い方を、例つきで解説します。">
+  <link rel="canonical" href="https://kairac.bid/srt-format">
+  <link rel="stylesheet" href="style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video" aria-current="page">字幕・動画</a><a href="/tools#knit">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#video">字幕・動画</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">SRTファイルとは（書き方・開き方）</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-video">字幕・動画の読みもの</p>
+      <h1>SRTファイルとは（書き方・開き方）</h1>
+      <p class="lead">動画の字幕でよく使われる「SRTファイル」について、中身の書き方から開き方、よくある間違いまでをまとめました。</p>
+      <p class="updated"><time datetime="2026-12-16">最終更新：2026年12月16日</time></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel info article">
+      <h2>SRTファイルとは</h2>
+      <p>SRT（.srt）は、動画の字幕を保存するためのテキストファイルの形式です。もともとは字幕を取り出すソフト「SubRip」で使われていた形式で、今ではYouTube、動画編集ソフト、多くの動画プレーヤーが読み込めます。</p>
+      <p>中身は普通のテキストなので、メモ帳などのテキストエディタで開いて読んだり書き換えたりできます。「何秒から何秒まで、どの文字を表示するか」を、字幕1つずつ順番に並べたものです。</p>
+    </section>
+
+    <section class="panel info article">
+      <h2>SRTの書き方</h2>
+      <p>SRTファイルは、次のような「かたまり」を空行で区切って並べます。</p>
+      <pre class="knit-notation">1
+00:00:01,000 --&gt; 00:00:03,500
+こんにちは。
+今日は字幕の作り方を紹介します。
+
+2
+00:00:04,000 --&gt; 00:00:06,000
+まずは形式から見ていきましょう。</pre>
+      <ol>
+        <li><strong>番号</strong>：1から順に数字を振ります。</li>
+        <li><strong>表示する時間</strong>：「開始 --&gt; 終了」の形で、時:分:秒,ミリ秒 と書きます。ミリ秒の前は<strong>カンマ（,）</strong>です。</li>
+        <li><strong>字幕の文字</strong>：1行でも2行でもかまいません。日本語では2行までにするのが一般的です。</li>
+        <li><strong>空行</strong>：次の字幕との間に、何も書かない行を1行入れます。</li>
+      </ol>
+    </section>
+
+    <section class="panel info article">
+      <h2>よくある間違い</h2>
+      <ul>
+        <li><strong>ミリ秒の前がピリオドになっている</strong>：「00:00:01.000」のようにピリオドで書くのは WebVTT（.vtt）の書き方です。SRTではカンマにします。形式をまとめて直すときは<a href="/video/convert">字幕ファイル形式の変換</a>が使えます。</li>
+        <li><strong>空行がない・番号が飛んでいる</strong>：ソフトによっては字幕がずれたり、読み込めなかったりします。<a href="/">字幕（SRT）整形ツール</a>で番号を振り直せます。</li>
+        <li><strong>文字化けする</strong>：日本語の字幕は UTF-8 で保存するのが確実です。古いソフトで作ったファイルは Shift_JIS になっていることがあります。</li>
+        <li><strong>前後の字幕と時間が重なっている</strong>：2つの字幕が同時に出たり、片方が消えたりします。<a href="/checker">日本語字幕チェッカー</a>で重なりや読む速さを確認できます。</li>
+      </ul>
+    </section>
+
+    <section class="panel info article">
+      <h2>SRTファイルの開き方・使い方</h2>
+      <ul>
+        <li><strong>中身を見る・直す</strong>：Windows のメモ帳や Mac のテキストエディットで開けます。保存するときは文字コードを UTF-8 にします。</li>
+        <li><strong>動画と一緒に再生する</strong>：多くの動画プレーヤーは、動画と同じ名前の .srt ファイル（例：movie.mp4 と movie.srt）を同じフォルダに置くと、自動で字幕を表示します。</li>
+        <li><strong>YouTube に付ける</strong>：YouTube Studio の「字幕」から、SRTファイルをアップロードできます。手順は<a href="/youtube-srt">YouTubeの字幕をSRTで書き出して整える方法</a>で紹介しています。</li>
+        <li><strong>動画編集ソフトで使う</strong>：多くの編集ソフトが SRT の読み込みと書き出しに対応しています。自動文字起こしで作った字幕を SRT で書き出して、このサイトのツールで整えることもできます。</li>
+      </ul>
+    </section>
+
+    <section class="panel info article">
+      <h2>SRTとほかの字幕形式の違い</h2>
+      <table class="data-table">
+        <thead><tr><th>形式</th><th>特徴</th></tr></thead>
+        <tbody>
+          <tr><td>SRT（.srt）</td><td>いちばんシンプルで、対応しているソフトが多い。文字の位置や色の指定はほとんどできない。</td></tr>
+          <tr><td>WebVTT（.vtt）</td><td>Webサイトの動画向け。先頭に「WEBVTT」と書き、ミリ秒の前がピリオド。位置やスタイルも指定できる。</td></tr>
+          <tr><td>ASS / SSA</td><td>文字の色・フォント・動きまで細かく指定できる。アニメの字幕などで使われる。</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>字幕を一から自動で作りたいときは、自動字幕起こし機能のある動画編集ソフトを使うと手間が減ります。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E5%258B%2595%25E7%2594%25BB%25E7%25B7%25A8%25E9%259B%2586%25E3%2582%25BD%25E3%2583%2595%25E3%2583%2588%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場で動画編集ソフトを探す</a></p>
+    </aside>
+
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-video" href="/"><strong>字幕（SRT）整形ツール</strong><span>番号の振り直し、タイムコード修正、改行調整などを一括で。</span></a><a class="tool-card cat-video" href="/checker"><strong>日本語字幕チェッカー</strong><span>1秒4文字・1行13文字などのルールを自動判定。</span></a><a class="tool-card cat-video" href="/video/reading-time"><strong>原稿の読み上げ時間計算</strong><span>台本の文字数から、話すのにかかる時間を計算。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/timecode">タイムコード・フレーム計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/srt-format">SRTファイルとは（書き方・開き方）</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/knit/crochet-circle">かぎ針編みの円の増し目計算</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a><a href="/fishing/reel">リールの糸巻き量換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/cooking/cake-pan">ケーキ型のサイズ換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a><a href="/diy/tatami">畳・坪・㎡の換算</a><a href="/diy/paint">塗料の必要量計算</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+</body>
+</html>
