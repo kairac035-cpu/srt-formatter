@@ -323,3 +323,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .layout { margin: 10px 0 0; color: var(--muted); }
 [hidden] { display: none !important; }
 .hub-articles a { color: var(--accent); }
+.panel input[type="text"] { font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; min-width: 9em; }

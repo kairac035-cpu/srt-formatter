@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かぎ針編みの円の増し目計算｜細編み・長編みの段ごとの目数｜kairac tools</title>
+  <meta name="description" content="かぎ針編みで平らな円を編むときの増し目を計算。細編み（6目・8目始まり）、中長編み、長編みの段ごとの目数と編み方、直径の目安を表示します。あみぐるみや帽子、コースターに。">
+  <link rel="canonical" href="https://kairac.bid/knit/crochet-circle">
+  <link rel="stylesheet" href="../style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9168927978916477" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6 15l2 2.5L10 15M10 15l2 2.5L14 15M14 15l2 2.5L18 15"/></svg><span>kairac tools</span></a>
+      <nav class="topnav" aria-label="カテゴリ"><a href="/tools#video">字幕・動画</a><a href="/tools#knit" aria-current="page">編み物・手芸</a><a href="/tools#fish">釣り</a><a href="/tools#kitchen">料理・暮らし</a><a href="/tools#diy">DIY</a><a href="/tools">すべてのツール</a></nav>
+    </div>
+    <div class="seam" aria-hidden="true"></div>
+  </header>
+  <nav class="crumbs container" aria-label="パンくずリスト"><a href="/">ホーム</a><span class="sep" aria-hidden="true">/</span><a href="/tools#knit">編み物・手芸</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">かぎ針編みの円の増し目計算</span></nav>
+  <header class="site-header">
+    <div class="container">
+      <p class="cat-chip cat-knit">編み物・手芸のツール</p>
+      <h1>かぎ針編みの円の増し目計算</h1>
+      <p class="lead">かぎ針編みで平らな円を編むときの、段ごとの目数と増し目の位置を計算します。作りたい直径から段数を出すこともできます。</p>
+      <nav class="page-nav" aria-label="ページ内リンク"><a href="#tool">計算</a><a href="#about">円がきれいに編めるしくみ</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="tool">
+      <h2>編み方と大きさを選ぶ</h2>
+      <div class="options-grid">
+        <fieldset><legend>編み方</legend>
+          <label><select id="cc-type"><option value="sc6">細編み（6目始まり）</option><option value="sc8">細編み（8目始まり）</option><option value="hdc8">中長編み（8目始まり）</option><option value="dc12">長編み（12目始まり）</option></select></label>
+          <label><input type="checkbox" id="cc-shift" checked> 偶数段は増し目の位置をずらす（角ばりにくくする）</label>
+        </fieldset>
+        <fieldset><legend>大きさ</legend>
+          <label><select id="cc-mode"><option value="rounds">段数で決める</option><option value="dia">直径で決める</option></select></label>
+          <label id="cc-rounds-wrap"><input class="num" type="number" id="cc-rounds" min="1" max="60" value="6"> 段</label>
+          <label id="cc-dia-wrap" hidden>直径 <input class="num" type="number" id="cc-dia" min="1" step="0.5" value="10"> cm</label>
+          <label>ゲージ：10cmあたり <input class="num" type="number" id="cc-gauge" min="1" step="0.5" value="12"> 段</label>
+        </fieldset>
+      </div>
+      <div class="result" id="cc-out" aria-live="polite"></div>
+    </section>
+
+    <aside class="pr-box">
+      <p class="pr-label">PR</p>
+      <p>段の始まりにステッチマーカーを付けておくと、目数を数え間違えにくくなります。</p>
+      <p class="pr-links"><a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2582%25B9%25E3%2583%2586%25E3%2583%2583%25E3%2583%2581%25E3%2583%259E%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25BC%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">楽天市場でステッチマーカーを探す</a>　<a href="https://hb.afl.rakuten.co.jp/hgc/5aa011f8.a3bb65e2.5aa011f9.4d766ace/?pc=https%3A%2F%2Fsearch.rakuten.co.jp%2Fsearch%2Fmall%2F%25E3%2581%258B%25E3%2581%258E%25E9%2587%259D%2520%25E3%2582%25BB%25E3%2583%2583%25E3%2583%2588%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">かぎ針を探す</a></p>
+    </aside>
+
+    <!-- 広告枠: AdSense承認後、hidden を外して広告コードを貼り付けてください -->
+    <div class="ad-slot" aria-label="広告" hidden>広告枠</div>
+
+    <section class="panel info article" id="about">
+      <h2>円がきれいに編めるしくみ</h2>
+      <p>平らな円は、段が1つ増えるごとに円周が一定の長さだけ長くなります。そのため、毎段同じ数だけ目を増やすと平らに広がります。細編みなら1段に6目（または8目）、目の高さがある長編みなら12目ずつ増やすのが基本です。</p>
+      <ul>
+        <li>増やす数が少なすぎると、お椀のように縁が立ち上がります。多すぎると、縁が波打ちます。</li>
+        <li>毎段同じ位置で増し目をすると、円ではなく六角形に近い形になります。偶数段だけ増し目の位置を半分ずらすと、丸に近づきます。</li>
+        <li>直径はゲージ（10cmあたりの段数）から計算した目安です。手の力加減や糸で変わるので、数段編んだら一度測ってください。</li>
+      </ul>
+      <p>あみぐるみの頭や胴は、必要な大きさまで増し目をしたら増減なしで何段か編み、最後は同じ規則で減らしていくと球の形になります。</p>
+    </section>
+
+    <section class="panel info" id="faq">
+      <h2>よくある質問（FAQ）</h2>
+      <details><summary>「増し目」とはどう編みますか？</summary><p>同じ目に2回編み入れることです。細編みなら、同じ目に細編みを2目編みます。</p></details><details><summary>段の終わりの引き抜き編みや立ち上がりは目数に入りますか？</summary><p>この表の目数には、引き抜き編みと立ち上がりのくさり目は含めていません（長編みの1段目は、立ち上がりを1目と数える編み図もあります）。お使いの編み図の数え方に合わせてください。</p></details>
+      <details><summary>入力した内容は保存・送信されますか？</summary><p>計算はすべてお使いのブラウザ内で行われ、入力内容が外部に送信されることはありません。</p></details>
+      <details><summary>無料で使えますか？</summary><p>はい、無料です。サイトは広告収入で運営しています。不具合やご要望は<a href="/contact">お問い合わせ</a>からお知らせください。</p></details>
+    </section>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">ほかのツール</h2>
+      <div class="tool-grid"><a class="tool-card cat-knit" href="/knit/"><strong>編み物の割り出し計算</strong><span>ゲージ計算、「6-1-4」の段の割り出し、毛糸の必要量。</span></a><a class="tool-card cat-knit" href="/knit/needles"><strong>編み針の号数換算表</strong><span>棒針・かぎ針・レース針の号数とmm、USサイズ。</span></a><a class="tool-card cat-knit" href="/knit/counter"><strong>段数カウンター</strong><span>編みながらタップで数える。複数カウンター・自動保存。</span></a></div>
+      <p class="more-tools"><a href="/tools">すべてのツールを見る</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="seam" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">kairac tools</p>
+        <p class="footer-note">ブラウザだけで動く、つくる人と暮らしのための小さな道具箱。入力した内容はサーバーに送信されません。</p>
+        <nav aria-label="サイト情報" class="footer-info"><a href="/tools">すべてのツール</a><a href="/about">運営者情報・利用規約</a><a href="/privacy">プライバシーポリシー</a><a href="/contact">お問い合わせ</a></nav>
+      </div>
+      <nav aria-label="字幕・動画のツール"><h2>字幕・動画</h2><a href="/">字幕（SRT）整形ツール</a><a href="/checker">日本語字幕チェッカー</a><a href="/video/convert">字幕ファイル形式の変換</a><a href="/video/reading-time">原稿の読み上げ時間計算</a><a href="/video/timecode">タイムコード・フレーム計算</a><a href="/video/bitrate">動画のファイルサイズ・ビットレート計算</a><a href="/youtube-srt">YouTube字幕をSRTで整える方法</a></nav><nav aria-label="編み物・手芸のツール"><h2>編み物・手芸</h2><a href="/knit/">編み物の割り出し計算</a><a href="/knit/needles">編み針の号数換算表</a><a href="/knit/counter">段数カウンター</a><a href="/knit/crochet-circle">かぎ針編みの円の増し目計算</a><a href="/sewing/">生地の用尺計算</a><a href="/knit/sleeve">袖の増し目の割り出し方</a></nav><nav aria-label="釣りのツール"><h2>釣り</h2><a href="/fishing/">釣り糸の号数・lb換算</a><a href="/fishing/reel">リールの糸巻き量換算</a></nav><nav aria-label="料理・暮らしのツール"><h2>料理・暮らし</h2><a href="/cooking/">レシピの分量換算</a><a href="/cooking/cake-pan">ケーキ型のサイズ換算</a><a href="/dilution/">希釈計算</a></nav><nav aria-label="DIYのツール"><h2>DIY</h2><a href="/diy/">木材カットの割り付け</a><a href="/diy/tatami">畳・坪・㎡の換算</a><a href="/diy/paint">塗料の必要量計算</a></nav>
+    </div>
+    <p class="container copyright">&copy; 2026 kairac</p>
+  </footer>
+  <script src="circle.js"></script>
+</body>
+</html>
