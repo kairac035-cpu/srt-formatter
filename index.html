@@ -88,11 +88,21 @@
     <section class="panel" aria-labelledby="output-title">
       <h2 id="output-title">3. 結果</h2>
       <p id="summary" class="summary" aria-live="polite"></p>
+      <div id="warnings" class="srt-warnings" role="status" aria-live="polite" hidden></div>
       <textarea id="output-text" rows="12" readonly></textarea>
       <div class="actions">
         <button type="button" id="btn-copy">コピー</button>
         <button type="button" id="btn-download">ダウンロード</button>
+        <label class="save-encoding">保存する文字コード
+          <select id="opt-encoding">
+            <option value="utf8">UTF-8（標準）</option>
+            <option value="utf8bom">UTF-8（BOM付き）</option>
+            <option value="sjis">Shift_JIS</option>
+          </select>
+        </label>
       </div>
+      <p class="hint">動画編集ソフトで読み込んだときに文字化けする場合は「UTF-8（BOM付き）」を、古いソフトで使う場合は「Shift_JIS」を選んでください。</p>
+      <p id="save-error" class="srt-alert" role="alert" hidden></p>
       <ul id="output-files" class="file-list"></ul>
     </section>
 
@@ -139,11 +149,11 @@
       <h3>タイムコードの書式修正</h3>
       <p>WebVTT形式や一部のツールでは、ミリ秒の区切りに「.」が使われます（例：<code>00:00:01.000</code>）。SRTの正式な書式は「,」なので、自動で置き換えます。また <code>0:0:1,5</code> のような桁不足も <code>00:00:01,500</code> にそろえます。</p>
       <h3>時間をずらす（オフセット）</h3>
-      <p>動画の冒頭にオープニングを追加した場合など、字幕全体のタイミングを一括で前後させたいときに使います。たとえば「2000」と入力すると全字幕が2秒遅く、「-500」なら0.5秒早く表示されます。</p>
+      <p>動画の冒頭にオープニングを追加した場合など、字幕全体のタイミングを一括で前後させたいときに使います。たとえば「2000」と入力すると全字幕が2秒遅く、「-500」なら0.5秒早く表示されます。早めた結果0秒より前になる字幕があるときは、0秒にそろえたうえで「確認が必要な点」に字幕番号を表示します。</p>
       <h3>タグの除去</h3>
       <p><code>&lt;i&gt;</code>（斜体）や <code>{\an8}</code>（画面上部に表示）などの装飾タグを取り除き、プレーンなテキストにします。タグに対応していないソフトで字幕を使うときや、本文だけを確認したいときに便利です。</p>
       <h3>フィラーの除去</h3>
-      <p>自動文字起こしでは「えー」「あのー」「えっと」といった言いよどみ（フィラー）がそのまま字幕になります。チェックを入れると、代表的なフィラーをまとめて削除し、読みやすい字幕にします。</p>
+      <p>自動文字起こしでは「えー」「あのー」「えっと」といった言いよどみ（フィラー）がそのまま字幕になります。チェックを入れると、代表的なフィラーをまとめて削除し、読みやすい字幕にします。「ねえー」「まあー」のように言葉の一部になっている伸ばし音は消しません。</p>
       <h3>1行の最大文字数</h3>
       <p>日本語字幕は、1行あたり13〜16文字程度が読みやすいとされています。指定した文字数を超える行は、句読点やスペースの位置を優先して自動で改行します。</p>
       <h3>全角・半角の統一</h3>
@@ -184,7 +194,7 @@
       </details>
       <details>
         <summary>文字化けします。</summary>
-        <p>UTF-8 以外（Shift_JIS など）のファイルは自動判定して読み込みますが、うまくいかない場合はテキストエディタで UTF-8 に変換してからお試しください。出力は UTF-8 です。</p>
+        <p>UTF-8 以外（Shift_JIS など）のファイルは自動判定して読み込みますが、うまくいかない場合はテキストエディタで UTF-8 に変換してからお試しください。保存するときは「保存する文字コード」で UTF-8・UTF-8（BOM付き）・Shift_JIS から選べます。Shift_JIS で表せない文字（絵文字など）が含まれるときは、文字化けしたファイルを作らずにお知らせします。</p>
       </details>
       <details>
         <summary>VTT（WebVTT）ファイルは使えますか？</summary>

@@ -325,3 +325,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hub-articles a { color: var(--accent); }
 .panel input[type="text"] { font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; min-width: 9em; }
 .updated { font-size: .82rem; color: var(--muted); margin: 0 0 6px; }
+
+/* SRT整形：確認が必要な点・保存エラー・保存する文字コード */
+.srt-warnings {
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, #f5a524 55%, var(--border));
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #f5a524 9%, transparent);
+  font-size: .92rem;
+}
+.srt-warnings ul { margin: 4px 0 0; padding-left: 1.2em; }
+.srt-warnings li { margin: 2px 0; }
+.srt-warnings-title { margin: 0; font-weight: 700; color: #9a6700; }
+.srt-warnings-file { margin: 8px 0 0; font-weight: 600; }
+.srt-alert {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, #d93025 50%, var(--border));
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, #d93025 8%, transparent);
+  font-size: .92rem;
+}
+.save-encoding { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--muted); }
+.save-encoding select { color: var(--text); }
+@media (prefers-color-scheme: dark) { .srt-warnings-title { color: #f5c26b; } }
